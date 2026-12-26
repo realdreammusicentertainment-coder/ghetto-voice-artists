@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghetto-voice-artists.vercel.app/sitemap.xml

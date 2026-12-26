@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghetto Voice Artists — Join, Upload, Be Heard | Real Dream Music Entertainment</title>
+<meta name="description" content="Ghetto Voice Artists by Real Dream Music Entertainment. Nigerian artists join for ₦1,000/month, upload songs and videos, pass AI quality and copyright review, get a Google-indexable artist page.">
+<link rel="canonical" href="https://ghetto-voice-artists.vercel.app/"><meta name="robots" content="index,follow">
+<meta name="keywords" content="Ghetto Voice Artists, Nigerian artists, upload music Nigeria, Liliking247, Real Dream Music Entertainment">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ghetto-voice-artists.vercel.app/">
+<meta property="og:title" content="Ghetto Voice Artists"><meta property="og:description" content="Artists pay ₦1,000/month to join, upload and be discovered. Operated by Real Dream Music Entertainment.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,Roboto,Arial;background:radial-gradient(800px 400px at 90% -10%,#7c2d12,transparent),radial-gradient(700px 400px at -10% 10%,#4c1d95,transparent),#0f0a1e;color:#fff7ed;padding-bottom:80px}
+header{position:sticky;top:0;background:rgba(15,10,30,.92);backdrop-filter:blur(8px);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-weight:900;font-size:20px}.logo span{color:#fbbf24}.btn{background:linear-gradient(135deg,#7c3aed,#ec4899,#f97316);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:800;cursor:pointer}.btn2{background:#2a1a5e;color:#fff;border:1px solid #ffffff33;padding:11px 16px;border-radius:999px;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:18px}.hero{text-align:center;padding:38px 10px}.hero h1{font-size:42px;line-height:1.05}.hero p{color:#ddd6fe;margin:14px auto;max-width:640px}
+.price{font-size:34px;font-weight:900;color:#fbbf24}.card{background:#1e143d;border:1px solid #ffffff22;border-radius:18px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.artist{background:#241653;border-radius:16px;padding:14px;text-align:center}.ava{width:76px;height:76px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#f59e0b,#ec4899)}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;margin:6px 0 12px}label{font-size:14px;color:#ddd6fe}
+.lock{font-size:40px}.muted{color:#c4b5fd;font-size:14px}.tag{display:inline-block;background:#fbbf2433;color:#fde68a;padding:4px 10px;border-radius:999px;font-size:12px;margin:3px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#170f33;display:flex;justify-content:space-around;padding:10px}nav button{background:none;border:0;color:#fff;cursor:pointer}
+.banner{height:150px;border-radius:18px;background:linear-gradient(135deg,#7c3aed,#ec4899,#f97316);display:grid;place-items:center;cursor:pointer;font-weight:800}
+.pfp{width:110px;height:110px;border-radius:50%;background:#f59e0b;display:grid;place-items:center;font-size:44px;margin:-55px auto 8px;border:4px solid #0f0a1e;cursor:pointer;overflow:hidden;background-size:cover;background-position:center}
+.hidden{display:none}.tier{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff22;padding:12px 0}
+</style></head><body>
+<header><div class="logo">🎤 GHETTO VOICE <span>ARTISTS</span></div><button class="btn" onclick="show('join')">Join ₦1,000/mo</button></header>
+<div class="wrap">
+<section id="home">
+<div class="hero"><h1>Your music.<br>Your page.<br>Your fans.</h1><p>Ghetto Voice Artists, operated by <b>Real Dream Music Entertainment</b>. Upload songs & videos, pass AI quality + copyright review, get discovered on Google.</p>
+<div class="price">₦1,000 / month</div><p class="muted">No free join. Profile & upload unlock only after payment.</p><br><button class="btn" onclick="show('join')">Pay & Join Now</button></div>
+<div class="card"><h2>🔥 Featured Artists</h2><br><div class="grid" id="artists"></div></div>
+<div class="card"><h2>How it works</h2><p>1️⃣ Pay ₦1,000/month &nbsp; 2️⃣ Create artist profile &nbsp; 3️⃣ Upload song/video &nbsp; 4️⃣ AI quality + copyright check &nbsp; 5️⃣ Go live for fans & Google</p></div>
+<div class="card"><h2>🚀 Boost your music</h2><div id="boost"></div><p class="muted">Boost payment simulated in beta until Paystack is connected. Real Dream keeps 100% of Boost revenue when real.</p></div>
+</section>
+
+<section id="join" class="hidden"><div class="card"><div class="lock">🔒</div><h2>Join Ghetto Voice Artists</h2>
+<p><b>₦1,000/month. No free join.</b> Your profile and upload stay locked until payment is confirmed.</p><br>
+<label>Artist name</label><input id="aname" placeholder="e.g. Liliking247">
+<label>Genre</label><select id="agenre"><option>Afrobeats</option><option>Afrosounds</option><option>Rap</option><option>Gospel</option><option>Amapiano</option><option>Other</option></select>
+<label>City</label><input id="acity" placeholder="e.g. Nsukka, Enugu">
+<button class="btn" style="width:100%" onclick="pay()">Pay ₦1,000 — Unlock My Profile</button>
+<p class="muted" style="margin-top:10px">⚠️ Beta: payment is <b>simulated</b> until Paystack is connected under Real Dream Music Entertainment. No real money moves yet. When real: pay by bank transfer (OPay/Moniepoint/any Nigerian bank), instant reflection.</p>
+</div></section>
+
+<section id="profile" class="hidden"><div class="card">
+<div class="banner" id="banner" onclick="pick('bannerFile')">📷 Tap to add banner</div>
+<div class="pfp" id="pfp" onclick="pick('pfpFile')">🎤</div>
+<input type="file" id="bannerFile" accept="image/*" class="hidden" onchange="setImg(event,'banner')">
+<input type="file" id="pfpFile" accept="image/*" class="hidden" onchange="setImg(event,'pfp')">
+<h2 style="text-align:center" id="pname">Artist</h2><p class="muted" style="text-align:center" id="pmeta"></p>
+<p style="text-align:center"><span class="tag">✅ Paid member (simulated)</span><span class="tag">₦1,000/mo</span></p><br>
+<button class="btn2" onclick="pick('pfpFile')">📷 Profile picture</button> <button class="btn2" onclick="pick('bannerFile')">🖼️ Banner</button>
+<p class="muted">Pictures save on this phone/browser in beta until real accounts storage connects.</p></div>
+
+<div class="card"><h2>⬆️ Upload song / video</h2>
+<label>Title</label><input id="utitle" placeholder="Song title">
+<label>Type</label><select id="utype"><option>Song (MP3)</option><option>Video (MP4)</option></select>
+<label>File</label><input type="file" id="ufile" accept="audio/*,video/*">
+<label><input type="checkbox" id="urights" style="width:auto"> I own 100% rights to this work</label><br><br>
+<button class="btn" onclick="upload()">Submit for AI Review</button>
+<div id="queue"></div></div>
+
+<div class="card"><h2>👑 Owner — Real Dream</h2><p>Members pay ₦1,000/month to Real Dream Music Entertainment. Boost revenue 100% Real Dream. Owner wallet & withdrawals activate when Paystack is connected (simulated in beta).</p></div>
+</section>
+<p class="muted" style="text-align:center;margin-top:20px">Ghetto Voice Artists, operated by Real Dream Music Entertainment • Beta website — app coming later</p>
+</div>
+<nav><button onclick="show('home')">🏠 Home</button><button onclick="show('join')">🔒 Join</button><button onclick="goProfile()">👤 My Profile</button></nav>
+<script>
+let S=JSON.parse(localStorage.getItem('gva')||'{}');
+const artists=[['Liliking247','Afrosounds • Nsukka','👑'],['Natty','Afrobeats','🎤'],['Darkman Ajah','Rap','🔥'],['Gibson Savera','Afrobeats','🎵'],['Biggi','Afrobeats','⭐'],['FrontyB Mix','Producer','🎧']];
+document.getElementById('artists').innerHTML=artists.map(a=>`<div class="artist"><div class="ava">${a[2]}</div><b>${a[0]}</b><p class="muted">${a[1]}</p></div>`).join('');
+const tiers=[[500,'1 day'],[1000,'3 days'],[2500,'7 days'],[5000,'14 days'],[10000,'30 days']];
+document.getElementById('boost').innerHTML=tiers.map(t=>`<div class="tier"><span>🚀 Boost ${t[1]}</span><b>₦${t[0].toLocaleString()}</b><button class="btn2" onclick="alert('Boost ₦${t[0]} simulated in beta — real payment via Paystack coming.')">Boost</button></div>`).join('');
+function show(id){['home','join','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function goProfile(){if(!S.paid){alert('🔒 Locked. Pay ₦1,000/month to join — no free join.');show('join')}else{render();show('profile')}}
+function pay(){let n=document.getElementById('aname').value.trim();if(!n)return alert('Enter artist name');S={paid:true,name:n,genre:document.getElementById('agenre').value,city:document.getElementById('acity').value,queue:S.queue||[]};save();alert('✅ Simulated payment confirmed. Profile unlocked! (Real Paystack payment coming)');render();show('profile')}
+function render(){document.getElementById('pname').textContent=S.name||'Artist';document.getElementById('pmeta').textContent=(S.genre||'')+' • '+(S.city||'');if(S.pfp)document.getElementById('pfp').style.backgroundImage=`url(${S.pfp})`;if(S.banner)document.getElementById('banner').style.backgroundImage=`url(${S.banner})`;document.getElementById('queue').innerHTML=(S.queue||[]).map(q=>`<div class="tier"><span>🎵 ${q}</span><span class="tag">🤖 AI quality + copyright review…</span></div>`).join('')}
+function pick(id){document.getElementById(id).click()}
+function setImg(e,kind){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{S[kind]=r.result;save();render()};r.readAsDataURL(f)}
+function upload(){let t=document.getElementById('utitle').value.trim();if(!t)return alert('Enter title');if(!document.getElementById('urights').checked)return alert('Confirm you own 100% rights');S.queue=S.queue||[];S.queue.unshift(t);save();render();alert('Submitted! AI quality + copyright review queue (simulated in beta).')}
+function save(){localStorage.setItem('gva',JSON.stringify(S))}
+if(S.paid)render();
+</script></body></html>
