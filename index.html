@@ -44,6 +44,23 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#242526;color:#fff;padding:12px 18px;border-radius:8px;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 @media(max-width:1100px){.layout{grid-template-columns:280px minmax(0,680px)}.right{display:none}.top-center button{width:72px}}
 @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:10px 0;gap:0}.left{display:none}.search{display:none}.top-center{display:none}.bottom-nav{display:flex}.stories{grid-template-columns:repeat(4,1fr);padding:0 8px}.story{height:170px}.story:nth-child(5){display:none}.card{border-radius:0}.logo span{display:none}.join-pill{padding:8px 10px;font-size:13px}}
+
+/* Dashboard + Friends (Facebook-style) */
+.rd-card{background:#fff;color:#111827;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:18px;margin-top:14px;text-align:left}
+.rd-card h3{margin:0 0 4px;font-size:20px}.rd-muted{color:#65676b;font-size:13px;line-height:1.5}
+.rd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:12px}
+.rd-tile{border:1px solid #e4e6eb;border-radius:12px;overflow:hidden;background:#fff}
+.rd-tile .rd-face{height:104px;display:grid;place-items:center;font-size:38px;font-weight:900;color:#fff;cursor:pointer;border:0;width:100%}
+.rd-tile .rd-info{padding:10px}.rd-name{background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer;text-align:left;color:#111827}
+.rd-name:hover{text-decoration:underline}.rd-meta{color:#65676b;font-size:12px;margin:3px 0 8px;line-height:1.4}
+.rd-btn{background:#1877f2;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer;width:100%}
+.rd-btn.grey{background:#e4e6eb;color:#111827}.rd-btn.green{background:#16a34a}.rd-btn:disabled{opacity:.75;cursor:default}
+.rd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.rd-actions .rd-btn{width:auto}
+.rd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.rd-stat{background:#f8fafc;border:1px solid #e4e6eb;border-radius:12px;padding:14px}.rd-stat b{font-size:24px;display:block}.rd-stat span{color:#65676b;font-size:13px}
+.rd-wallet{background:linear-gradient(135deg,#111827,#7c3aed 55%,#f97316);color:#fff;border-radius:16px;padding:20px;margin-top:12px}
+.rd-wallet .bal{font-size:38px;font-weight:900;margin:6px 0}.rd-tag{display:inline-block;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900}
+.rd-note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:10px;padding:11px 13px;margin-top:12px;font-size:13px;line-height:1.55}
 </style></head><body>
 <header class="topbar">
   <div class="logo"><div class="logo-mark">🎤</div><span>Ghetto Voice Artists</span></div>
@@ -54,6 +71,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
     <button title="Artists" onclick="show('artists')">👥</button>
     <button title="Songs" onclick="filterFeed('song')">🎵</button>
     <button title="Boost" onclick="show('boost')">🚀</button>
+    <button title="Dashboard & Wallet" onclick="rdGoDashboard()">📊</button>
+    <button title="Friends" onclick="rdGoFriends()">👥</button>
   </nav>
   <div class="top-right">
     <button class="join-pill" id="joinPill" onclick="show('join')">Join ₦1,000/mo</button>
@@ -115,7 +134,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
   <button class="btn" onclick="openGifts(personCurrent)">🎁 Send gift</button>
   <button class="btn2" onclick="toast('👥 Following is simulated in beta.')">➕ Follow</button>
   <button class="btn2" onclick="toast('💬 Messages are simulated in beta.')">💬 Message</button>
-  <div id="personPosts" style="margin-top:18px"></div></div></div>
+  <div id="rdFriendsPerson"></div><div id="personPosts" style="margin-top:18px"></div></div></div>
 </main>
 
 <main id="view-profile" class="wrap hidden"><button class="btn2" onclick="show('home')">← Back to feed</button><br><br>
@@ -131,6 +150,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
     <button class="btn2" onclick="pick('bannerFile')">🖼️ Banner</button>
     <p class="muted" style="margin-top:8px">Tap your picture or banner to change it. Pictures save on this phone/browser in beta until real account storage connects.</p></div>
   </div>
+  <div id="rdFriendsOwn"></div>
   <div class="card" style="padding:20px"><h2>⬆️ Upload song / video</h2>
     <label>Title</label><input id="utitle" placeholder="Song title">
     <label>Caption</label><textarea id="ucaption" rows="2" placeholder="Tell fans about this song…"></textarea>
@@ -144,6 +164,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
   <div class="card" style="padding:20px"><h2>👑 Owner — Real Dream</h2>
     <p>Members pay ₦1,000/month to Real Dream Music Entertainment. Boost revenue 100% Real Dream. Owner wallet & withdrawals activate when Paystack is connected (simulated in beta).</p></div>
 </main>
+
+<main id="view-dashboard" class="wrap hidden"><button class="btn2" onclick="show('home')">← Back to feed</button><br><br><div id="rdDashboard"></div></main>
 
 <div id="giftModal" class="modal hidden"><div class="modal-box">
   <h2>🎁 Send a gift</h2><p class="muted" id="giftTo"></p>
@@ -166,7 +188,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
 <input type="file" id="composerFile" accept="audio/*,video/*" class="hidden" onchange="composerAttach(this)">
 <nav class="bottom-nav">
   <button class="active" onclick="show('home')">🏠</button><button onclick="goLive()">📺</button>
-  <button onclick="show('artists')">👥</button><button onclick="show('boost')">🚀</button><button onclick="goProfile()">👤</button>
+  <button onclick="show('artists')">👥</button><button onclick="rdGoDashboard()">📊</button><button onclick="goProfile()">👤</button>
 </nav>
 <div id="toast" class="toast hidden"></div>
 
@@ -193,7 +215,7 @@ function toast(m){let t=document.getElementById('toast');t.textContent=m;t.class
 function artistOf(name){return artists.find(a=>a.name.toLowerCase()===String(name).toLowerCase())||{name:name,meta:(S.genre||'Artist')+' • '+(S.city||'Nigeria'),icon:'🎤',grad:'linear-gradient(135deg,#7c3aed,#f97316)',online:true}}
 function avaHTML(name,size){let a=artistOf(name);let own=S.paid&&S.name&&name.toLowerCase()===S.name.toLowerCase();let style=own&&S.pfp?`background-image:url(${S.pfp})`:`background:${a.grad}`;return `<button class="ava" style="${style};${size?`width:${size}px;height:${size}px`:''}" title="Open ${esc(name)} profile" onclick="openPerson('${encodeURIComponent(name)}')">${own&&S.pfp?'':a.icon}</button>`}
 function requirePaid(action){if(S.paid)return true;toast('🔒 '+action+' is locked. Pay ₦1,000/month to join — no free join.');show('join');return false}
-function show(id){['home','join','artists','boost','person','profile'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==id));document.getElementById('tab-home').classList.toggle('active',id==='home');window.scrollTo(0,0);renderChrome()}
+function show(id){['home','join','artists','boost','person','profile','dashboard'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==id));document.getElementById('tab-home').classList.toggle('active',id==='home');window.scrollTo(0,0);renderChrome()}
 function goProfile(){if(!requirePaid('Your artist profile'))return;renderProfile();show('profile')}
 function openPerson(enc){let name=decodeURIComponent(enc);if(S.paid&&S.name&&name.toLowerCase()===S.name.toLowerCase()){goProfile();return}
  personCurrent=name;let a=artistOf(name);document.getElementById('personAva').textContent=a.icon;document.getElementById('personAva').style.background=a.grad;
@@ -301,4 +323,163 @@ const tiers=[[500,'1 day'],[1000,'3 days'],[2500,'7 days'],[5000,'14 days'],[100
 document.getElementById('boost').innerHTML=tiers.map(t=>`<div class="tier"><span>🚀 Boost ${t[1]}</span><b>₦${t[0].toLocaleString()}</b><button class="btn2" onclick="boost(${t[0]})">Boost</button></div>`).join('');
 function boost(amount){if(!requirePaid('Boosting'))return;toast('🚀 Boost ₦'+amount.toLocaleString()+' simulated in beta — real payment via Paystack coming.')}
 renderChrome();renderFeed();if(S.paid)renderProfile();
-</script></body></html>
+</script>
+<script>
+/* ===== Dashboard + Wallet + Friends (simulated beta) ===== */
+(function(){
+const CFG={"site": "ghetto", "label": "Ghetto Voice Artists", "store": "gva", "guest": "Guest Artist", "people": [{"name": "Liliking247", "meta": "Afrosounds \u2022 Nsukka, Enugu"}, {"name": "Natty", "meta": "Afrobeats \u2022 Lagos"}, {"name": "Darkman Ajah", "meta": "Rap \u2022 Enugu"}, {"name": "Gibson Savera", "meta": "Afrobeats \u2022 Nsukka"}, {"name": "Biggi", "meta": "Afrobeats \u2022 Asaba"}, {"name": "FrontyB Mix", "meta": "Producer \u2022 Nigeria"}]};
+const $rd=id=>document.getElementById(id);
+const rdEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rdInitials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?";
+const GRADS=["linear-gradient(135deg,#7c3aed,#ec4899)","linear-gradient(135deg,#059669,#84cc16)","linear-gradient(135deg,#2563eb,#06b6d4)","linear-gradient(135deg,#dc2626,#f97316)","linear-gradient(135deg,#d97706,#facc15)","linear-gradient(135deg,#111827,#6b7280)"];
+function rdStore(k,d){try{return JSON.parse(localStorage.getItem(k)||"null")||d}catch(e){return d}}
+function rdMain(){return rdStore(CFG.store,{})}
+function rdOwn(){const s=rdMain();if(CFG.site==="ghetto")return (s.paid&&s.name)?s.name:"Guest Artist";return (s.user&&s.user.name)?s.name||s.user.name:CFG.guest}
+function rdJoined(){const s=rdMain();return CFG.site==="ghetto"?!!s.paid:!!s.user}
+let F=rdStore("rdFriends-"+CFG.site,null);
+if(!F||!Array.isArray(F.friends)){const names=CFG.people.map(p=>p.name).filter(n=>n!==rdOwn());F={friends:names.slice(0,2),sent:[],incoming:names.slice(2,4),extra:{liveSessions:0,giftsReceived:0,boostSpend:0}};rdSaveF()}
+F.extra=F.extra||{liveSessions:0,giftsReceived:0,boostSpend:0};
+function rdSaveF(){try{localStorage.setItem("rdFriends-"+CFG.site,JSON.stringify(F))}catch(e){}}
+function rdToast(m){if(typeof toast==="function")toast(m)}
+function rdGate(action){
+  if(CFG.site==="ghetto"&&typeof requirePaid==="function")return requirePaid(action);
+  if(rdJoined())return true;
+  rdToast("Join free first to "+action.toLowerCase()+" 👥");
+  if(CFG.site==="artist"&&typeof openSignup==="function")openSignup();
+  if(CFG.site==="everything"&&typeof openJoin==="function")openJoin();
+  return false;
+}
+function rdOpen(enc){const name=decodeURIComponent(enc);
+  if(name===rdOwn()){rdOpenOwn();return}
+  if(CFG.site==="artist")openProfile(name);
+  else if(CFG.site==="everything")openProfile(encodeURIComponent(name),"");
+  else openPerson(encodeURIComponent(name));
+  setTimeout(rdRenderAll,60);
+}
+function rdOpenOwn(){
+  if(CFG.site==="artist")go("profile");
+  else if(CFG.site==="everything")openMyProfile();
+  else goProfile();
+  setTimeout(rdRenderAll,60);
+}
+window.rdOpen=rdOpen;window.rdOpenOwn=rdOpenOwn;
+function rdSeedFriends(name){
+  const names=CFG.people.map(p=>p.name);let i=names.indexOf(name);let out=[];
+  if(i<0)i=0;
+  for(let k=1;k<=3;k++){const n=names[(i+k)%names.length];if(n&&n!==name&&!out.includes(n))out.push(n)}
+  if(F.friends.includes(name)&&rdOwn()&&!out.includes(rdOwn()))out.unshift(rdOwn());
+  return out;
+}
+function rdMutual(name){return rdSeedFriends(name).filter(n=>F.friends.includes(n))}
+function rdMeta(name){const p=CFG.people.find(x=>x.name===name);return p?p.meta:"Nigeria"}
+function rdAction(name){
+  if(name===rdOwn())return '<button class="rd-btn grey" onclick="rdOpenOwn()">👤 Your profile</button>';
+  const e=encodeURIComponent(name);
+  if(F.friends.includes(name))return '<button class="rd-btn grey" onclick="rdRemoveFriend(\''+e+'\')">✓ Friends · Remove</button>';
+  if(F.incoming.includes(name))return '<button class="rd-btn green" onclick="rdAcceptFriend(\''+e+'\')">Accept request</button><button class="rd-btn grey" style="margin-top:6px" onclick="rdDeclineFriend(\''+e+'\')">Remove request</button>';
+  if(F.sent.includes(name))return '<button class="rd-btn grey" onclick="rdCancelRequest(\''+e+'\')">Request sent · Cancel</button>';
+  return '<button class="rd-btn" onclick="rdAddFriend(\''+e+'\')">➕ Add Friend</button>';
+}
+function rdTile(name,showMutual){
+  const e=encodeURIComponent(name);const idx=Math.abs([...name].reduce((a,c)=>a+c.charCodeAt(0),0))%GRADS.length;
+  const mut=showMutual?rdMutual(name).length:0;
+  return '<div class="rd-tile"><button class="rd-face" style="background:'+GRADS[idx]+'" onclick="rdOpen(\''+e+'\')" title="Open '+rdEsc(name)+' profile">'+rdEsc(rdInitials(name))+'</button>'
+   +'<div class="rd-info"><button class="rd-name" onclick="rdOpen(\''+e+'\')">'+rdEsc(name)+'</button>'
+   +'<div class="rd-meta">'+rdEsc(rdMeta(name))+(mut?'<br>👥 '+mut+' mutual friend'+(mut>1?"s":""):"")+'</div>'+rdAction(name)+'</div></div>';
+}
+window.rdAddFriend=function(enc){if(!rdGate("Adding friends"))return;const n=decodeURIComponent(enc);if(!F.sent.includes(n))F.sent.push(n);rdSaveF();rdToast("Friend request sent to "+n+" 👥 (simulated)");rdRenderAll(true)};
+window.rdCancelRequest=function(enc){const n=decodeURIComponent(enc);F.sent=F.sent.filter(x=>x!==n);rdSaveF();rdToast("Friend request cancelled");rdRenderAll(true)};
+window.rdAcceptFriend=function(enc){if(!rdGate("Accepting friends"))return;const n=decodeURIComponent(enc);F.incoming=F.incoming.filter(x=>x!==n);if(!F.friends.includes(n))F.friends.push(n);rdSaveF();rdToast("You and "+n+" are now friends 🎉 (simulated)");rdRenderAll(true)};
+window.rdDeclineFriend=function(enc){const n=decodeURIComponent(enc);F.incoming=F.incoming.filter(x=>x!==n);rdSaveF();rdToast("Friend request removed");rdRenderAll(true)};
+window.rdRemoveFriend=function(enc){const n=decodeURIComponent(enc);F.friends=F.friends.filter(x=>x!==n);rdSaveF();rdToast(n+" removed from friends");rdRenderAll(true)};
+function rdSuggestions(){return CFG.people.map(p=>p.name).filter(n=>n!==rdOwn()&&!F.friends.includes(n)&&!F.sent.includes(n)&&!F.incoming.includes(n))
+  .sort((a,b)=>rdMutual(b).length-rdMutual(a).length)}
+function rdFriendsHTML(owner,isOwn){
+  const list=isOwn?F.friends:rdSeedFriends(owner);
+  let h='<div class="rd-card"><h3>👥 Friends</h3><p class="rd-muted">'+list.length+' friend'+(list.length===1?"":"s")+(isOwn?" · People you know on "+CFG.label:" · Friends of "+rdEsc(owner))+' · Simulated in beta, saved in this browser.</p>';
+  if(!isOwn)h+='<div class="rd-actions">'+rdAction(owner)+'</div>';
+  if(isOwn&&F.incoming.length)h+='<h3 style="margin-top:18px;font-size:17px">Friend requests</h3><div class="rd-grid">'+F.incoming.map(n=>rdTile(n,true)).join("")+'</div>';
+  h+='<div class="rd-grid">'+(list.length?list.map(n=>rdTile(n,!isOwn)).join(""):'<p class="rd-muted">No friends yet — add people you know below.</p>')+'</div>';
+  const sug=rdSuggestions().slice(0,4);
+  if(sug.length)h+='<h3 style="margin-top:20px;font-size:17px">People You May Know</h3><p class="rd-muted">Suggested from mutual friends and people on '+CFG.label+'.</p><div class="rd-grid">'+sug.map(n=>rdTile(n,true)).join("")+'</div>';
+  return h+'</div>';
+}
+function rdMoney(n,cur){n=Number(n)||0;return cur==="$"?("$"+n.toFixed(n<1?4:2)):("₦"+Math.round(n).toLocaleString("en-NG"))}
+function rdStats(){
+  const s=rdMain(),me=rdOwn();
+  if(CFG.site==="artist"){
+    const posts=(s.posts||[]).filter(p=>s.user&&p.handle===s.user.handle);
+    const earned=posts.reduce((a,p)=>a+(p.giftMoney||0)*.85,0);
+    return{cur:"$",wallet:(s.balance||0)+earned,earnings:(s.giftLog||[]).filter(g=>g.to===me).reduce((a,g)=>a+(g.artistShare||0),earned),
+      gifts:posts.reduce((a,p)=>a+(p.gifts||0),0),boost:(s.boostLog||[]).filter(b=>b.by===me).reduce((a,b)=>a+(b.price||0),0),boostCur:"₦",
+      posts:posts.length,views:posts.reduce((a,p)=>a+(p.views||0),0),likes:posts.reduce((a,p)=>a+(p.likes||0),0),
+      note:"🎁 Gifts split <b>85% artist / 15% Real Dream</b>. 🚀 Boost: Real Dream keeps <b>100%</b>. Wallet and withdrawals are simulated until Paystack is connected."};
+  }
+  if(CFG.site==="everything"){
+    const posts=(s.posts||[]).filter(p=>s.user&&(p.handle===s.user.handle||p.name===me));
+    return{cur:"₦",wallet:s.balance||0,earnings:(s.tx||[]).filter(t=>t.amount>0&&!/test money|welcome bonus/i.test(t.label)).reduce((a,t)=>a+t.amount,0),
+      gifts:F.extra.giftsReceived||0,boost:(s.boostLog||[]).filter(b=>b.by===me).reduce((a,b)=>a+(b.price||0),0),boostCur:"₦",
+      posts:posts.length,views:posts.reduce((a,p)=>a+(p.views||0),0),likes:posts.reduce((a,p)=>a+(p.likes||0),0),
+      note:"👛 Everything wallet is <b>simulated</b> in beta. 🚀 Boost payments go <b>100% to Real Dream</b> when real. Withdrawals activate with Paystack."};
+  }
+  const posts=(s.posts||[]).filter(p=>s.name&&p.artist&&p.artist.toLowerCase()===s.name.toLowerCase());
+  return{cur:"₦",wallet:0,earnings:0,gifts:s.giftsReceived||0,boost:F.extra.boostSpend||0,boostCur:"₦",
+    posts:posts.length,views:posts.reduce((a,p)=>a+(p.likes||0),0),likes:posts.reduce((a,p)=>a+(p.likes||0),0),queue:(s.queue||[]).length,
+    note:"🎁 Gifts split <b>85% artist / 15% Real Dream</b> when real. 🚀 Boost + ₦1,000/mo membership: Real Dream keeps <b>100%</b>. Wallet shows ₦0 until Paystack connects — gifts received are counted above, simulated in beta."};
+}
+function rdDashboardHTML(){
+  const st=rdStats();
+  return '<div class="rd-card"><h3>📊 '+(CFG.site==="everything"?"User":"Artist")+' Dashboard</h3><p class="rd-muted">Welcome, <b>'+rdEsc(rdOwn())+'</b> · '+CFG.label+' · Beta figures saved in this browser.</p>'
+   +'<div class="rd-wallet"><span class="rd-tag">👛 WALLET · SIMULATED</span><div class="bal">'+rdMoney(st.wallet,st.cur)+'</div><div>Available balance (simulated until Paystack)</div>'
+   +'<div class="rd-actions"><button class="rd-btn green" onclick="rdWithdraw()">🏦 Withdraw (simulated)</button><button class="rd-btn grey" onclick="rdOpenOwn()">👤 My Profile &amp; Friends</button></div></div>'
+   +'<div class="rd-stats">'
+   +'<div class="rd-stat"><b>'+rdMoney(st.earnings,st.cur)+'</b><span>💰 Earnings'+(CFG.site==="everything"?" (tasks/sales)":" from gifts (85%)")+'</span></div>'
+   +'<div class="rd-stat"><b>'+Number(st.gifts).toLocaleString()+'</b><span>🎁 Gifts received</span></div>'
+   +'<div class="rd-stat"><b>'+rdMoney(st.boost,st.boostCur)+'</b><span>🚀 Boost spend (simulated)</span></div>'
+   +'<div class="rd-stat"><b>'+st.posts+'</b><span>🎵 Posts published</span></div>'
+   +'<div class="rd-stat"><b>'+Number(st.views).toLocaleString()+'</b><span>👁 '+(CFG.site==="ghetto"?"Post likes":"Post views")+'</span></div>'
+   +'<div class="rd-stat"><b>'+Number(st.likes).toLocaleString()+'</b><span>❤️ Likes</span></div>'
+   +'<div class="rd-stat"><b>'+(F.extra.liveSessions||0)+'</b><span>🔴 Live sessions (beta)</span></div>'
+   +'<div class="rd-stat"><b>'+F.friends.length+'</b><span>👥 Friends · '+F.incoming.length+' request'+(F.incoming.length===1?"":"s")+'</span></div>'
+   +(CFG.site==="ghetto"?'<div class="rd-stat"><b>'+(st.queue||0)+'</b><span>🤖 In AI review queue</span></div>':"")
+   +'</div><div class="rd-note">'+st.note+'</div></div>'
+   +rdFriendsHTML(rdOwn(),true);
+}
+window.rdWithdraw=function(){
+  if(!rdGate("Using your wallet"))return;
+  if(CFG.site!=="ghetto"&&typeof withdraw==="function"){withdraw();setTimeout(()=>rdRenderAll(true),80);return}
+  rdToast("🏦 Withdrawal simulated — real payouts start when Paystack connects under Real Dream.");
+};
+window.rdGoDashboard=function(){
+  if(CFG.site==="ghetto"&&!rdGate("Your dashboard and wallet"))return;
+  if(CFG.site==="artist")go("dashboard");
+  else if(CFG.site==="everything")showView("dashboard");
+  else{show("dashboard")}
+  setTimeout(()=>rdRenderAll(true),60);
+};
+window.rdGoFriends=function(){rdOpenOwn();setTimeout(()=>{const el=$rd("rdFriendsOwn");if(el)el.scrollIntoView({behavior:"smooth"})},250)};
+function rdPersonName(){
+  if(CFG.site==="artist"&&typeof currentPersonName!=="undefined"&&currentPersonName)return currentPersonName;
+  if(CFG.site==="ghetto"){const e=$rd("personName");return e?e.textContent.trim():""}
+  const b=$rd("personBody");const h=b?b.querySelector("h2"):null;return h?h.textContent.replace("✔","").trim():"";
+}
+let rdSig="";
+function rdRenderAll(force){
+  const own=$rd("rdFriendsOwn"),per=$rd("rdFriendsPerson"),dash=$rd("rdDashboard");
+  const person=rdPersonName();
+  const sig=[rdOwn(),person,JSON.stringify(F),JSON.stringify(rdStats())].join("|");
+  if(!force&&sig===rdSig)return;rdSig=sig;
+  if(own)own.innerHTML=rdFriendsHTML(rdOwn(),true);
+  if(per&&person&&person!==rdOwn())per.innerHTML=rdFriendsHTML(person,false);
+  if(dash)dash.innerHTML=rdDashboardHTML();
+}
+/* Track live/gifts/boost spend for dashboard (simulated) */
+function rdWrap(name,fn){const orig=window[name];if(typeof orig!=="function"||orig._rd)return;const w=function(){fn.apply(null,arguments);return orig.apply(this,arguments)};w._rd=true;window[name]=w}
+if(CFG.site==="artist")rdWrap("startMyLive",()=>{if(rdJoined()){F.extra.liveSessions++;rdSaveF()}});
+if(CFG.site==="everything"){rdWrap("startLive",()=>{if(rdJoined()){F.extra.liveSessions++;rdSaveF()}});rdWrap("liveGift",()=>{F.extra.giftsReceived++;rdSaveF()})}
+if(CFG.site==="ghetto"){rdWrap("goLive",()=>{if(rdJoined()){F.extra.liveSessions++;rdSaveF()}});rdWrap("boost",amt=>{if(rdJoined()){F.extra.boostSpend+=Number(amt)||0;rdSaveF()}})}
+rdRenderAll(true);
+setInterval(()=>rdRenderAll(false),900);
+})();
+</script>
+</body></html>
