@@ -61,6 +61,39 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
 .rd-wallet{background:linear-gradient(135deg,#111827,#7c3aed 55%,#f97316);color:#fff;border-radius:16px;padding:20px;margin-top:12px}
 .rd-wallet .bal{font-size:38px;font-weight:900;margin:6px 0}.rd-tag{display:inline-block;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:900}
 .rd-note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:10px;padding:11px 13px;margin-top:12px;font-size:13px;line-height:1.55}
+</style><style>
+/* Facebook-style profile (screenshot) */
+.fb-profile{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.14);color:#050505;text-align:center}
+.fb-cover{height:240px;position:relative;background:linear-gradient(135deg,#1877f2,#7c3aed 55%,#f97316);background-size:cover;background-position:center;cursor:pointer}
+.fb-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.fb-cam{position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;color:#050505;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.25);border:0;cursor:pointer;z-index:3}
+.fb-cover .fb-cam{right:16px;bottom:16px}
+.fb-avatarwrap{position:relative;width:176px;height:176px;margin:-88px auto 0;z-index:2}
+.fb-avatar{width:176px;height:176px;border-radius:50%;border:5px solid #fff;background:linear-gradient(135deg,#7c3aed,#f97316);color:#fff;display:grid;place-items:center;font-size:64px;font-weight:900;overflow:hidden;background-size:cover;background-position:center;cursor:pointer;padding:0}
+.fb-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.fb-avatarwrap .fb-cam{right:4px;bottom:8px;background:#e4e6eb}
+.fb-note{position:absolute;left:50%;top:-54px;transform:translateX(-50%);background:#fff;color:#050505;border-radius:18px;padding:12px 18px;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.22);white-space:nowrap;z-index:4;cursor:pointer;border:0}
+.fb-note:after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.fb-name{font-size:32px;font-weight:900;margin:10px 16px 2px;line-height:1.15}
+.fb-counts{color:#050505;font-size:16px;margin:4px 16px}.fb-counts b{font-weight:800}
+.fb-cat{font-size:16px;margin:10px 16px;color:#050505}.fb-bio{color:#65676b;font-size:14px;margin:0 20px 6px;line-height:1.5}
+.fb-actions{display:flex;gap:10px;padding:14px 16px 6px}.fb-actions button{flex:1;padding:13px 10px;border-radius:9px;font-size:16px;font-weight:800;border:0;cursor:pointer}
+.fb-blue{background:#1877f2;color:#fff}.fb-grey{background:#e4e6eb;color:#050505}
+.fb-tabs{display:flex;border-top:1px solid #e4e6eb;margin-top:14px}
+.fb-tabs button{flex:1;background:none;border:0;padding:14px 6px;font-size:16px;font-weight:700;color:#65676b;cursor:pointer;border-bottom:3px solid transparent}
+.fb-tabs button.active{color:#1877f2;border-bottom-color:#1877f2}
+.fb-section{text-align:left;padding:18px 16px 6px}.fb-section h3{font-size:21px;margin:0;display:flex;justify-content:space-between;align-items:center}
+.fb-section h3 button{background:none;border:0;color:#1877f2;font-size:15px;font-weight:700;cursor:pointer}
+.fb-detail{display:flex;gap:14px;align-items:center;font-size:16px;padding:10px 0;color:#050505}
+.fb-highlights{display:flex;gap:16px;overflow-x:auto;padding:12px 2px}.fb-hl{text-align:center;font-size:13px;font-weight:700;flex:none;background:none;border:0;cursor:pointer;color:#050505}
+.fb-hl span{width:76px;height:76px;border-radius:50%;border:2px solid #ccd0d5;display:grid;place-items:center;font-size:30px;margin-bottom:6px;background:#f0f2f5}
+.fb-composer{text-align:left;padding:14px 16px}.fb-composer textarea{width:100%;border:1px solid #ccd0d5;border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.fb-comp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.fb-comp-actions button{border:0;border-radius:8px;padding:10px 13px;font-weight:800;cursor:pointer;background:#e4e6eb;color:#050505}
+.fb-comp-actions .fb-post{background:#1877f2;color:#fff;margin-left:auto}
+.fb-posts{text-align:left;padding:6px 0 16px}.fb-post{border-top:8px solid #f0f2f5;padding:14px 16px}.fb-post p{line-height:1.5;margin:6px 0;white-space:pre-wrap}
+.fb-post img,.fb-post video{width:100%;border-radius:10px;margin-top:8px}.fb-post audio{width:100%;margin-top:8px}
+.fb-empty{color:#65676b;padding:16px;text-align:center}
+@media(max-width:560px){.fb-cover{height:210px}.fb-avatarwrap{width:168px;height:168px;margin-top:-84px}.fb-avatar{width:168px;height:168px}.fb-name{font-size:29px}}
 </style></head><body>
 <header class="topbar">
   <div class="logo"><div class="logo-mark">🎤</div><span>Ghetto Voice Artists</span></div>
@@ -480,6 +513,92 @@ if(CFG.site==="everything"){rdWrap("startLive",()=>{if(rdJoined()){F.extra.liveS
 if(CFG.site==="ghetto"){rdWrap("goLive",()=>{if(rdJoined()){F.extra.liveSessions++;rdSaveF()}});rdWrap("boost",amt=>{if(rdJoined()){F.extra.boostSpend+=Number(amt)||0;rdSaveF()}})}
 rdRenderAll(true);
 setInterval(()=>rdRenderAll(false),900);
+})();
+</script>
+
+<script>
+/* Facebook-style profiles: Ghetto Voice Artists (₦1,000 gate kept) */
+(function(){
+let fbTab="all",personTab="all",attach=null,lastPerson="";
+function counts(name,posts){let seed=Math.abs([...name].reduce((a,c)=>a+c.charCodeAt(0),0));return{followers:(seed*41)%12000+240,following:(seed*17)%900+11,posts:posts.length}}
+function tabBtns(cur,fn){return ["all","reels","photos"].map(t=>'<button class="'+(cur===t?"active":"")+'" onclick="'+fn+"('"+t+"')\">"+(t==="all"?"All":t==="reels"?"Reels":"Photos")+"</button>").join("")}
+function filterPosts(posts,tab){if(tab==="reels")return posts.filter(p=>p.kind==="video");if(tab==="photos")return posts.filter(p=>p.kind==="photo"||p.kind==="song");return posts}
+function postHTML(p){let media=p.mediaURL?(p.kind==="video"?'<video controls src="'+p.mediaURL+'"></video>':p.kind==="photo"?'<img src="'+p.mediaURL+'" alt="">':'<audio controls src="'+p.mediaURL+'"></audio>'):"";
+ return '<article class="fb-post"><b>'+esc(p.artist)+'</b> <span class="muted">· '+esc(p.time)+' · '+(p.kind==="video"?"🎬 Reel":p.kind==="photo"?"🖼️ Photo":"🎵 Song")+(p.pending?" · 🤖 AI review (simulated)":"")+'</span><p><b>'+esc(p.title)+'</b><br>'+esc(p.text)+'</p>'+media+'<div class="post-stats"><span>❤️👍 '+(p.likes||0)+'</span><span>🎁 '+(p.gifts||0)+' gifts</span></div></article>'}
+function sectionsHTML(meta,isOwn){let keep=document.getElementById(isOwn?"rdFriendsOwn":"rdFriendsPerson");let keepHTML=(keep&&(isOwn||lastPerson===personCurrent))?keep.innerHTML:"";
+ return '<div class="fb-section"><h3>Personal details '+(isOwn?'<button onclick="toast(\'Edit details coming in beta ✏️\')" aria-label="Edit personal details">✏️</button>':"")+'</h3>'
+ +'<div class="fb-detail">🎤 <span>'+esc(meta)+'</span></div>'
+ +'<div class="fb-detail">🎂 <span>Artist on <b>Ghetto Voice Artists</b></span></div>'
+ +'<div class="fb-detail">👑 <span>Real Dream Music Entertainment</span></div></div>'
+ +'<div class="fb-section"><h3>Friends <button onclick="document.getElementById(\''+(isOwn?"rdFriendsOwn":"rdFriendsPerson")+'\').scrollIntoView({behavior:\'smooth\'})">See all</button></h3></div>'
+ +'<div id="'+(isOwn?"rdFriendsOwn":"rdFriendsPerson")+'">'+keepHTML+'</div>'
+ +'<div class="fb-section"><h3>Highlights</h3><div class="fb-highlights">'
+ +[["🎵","Songs"],["🔴","Live"],["🎁","Gifts"],["🎬","Videos"],["➕","New"]].map(h=>'<button class="fb-hl" onclick="toast(\'⭐ Highlights are simulated in beta\')"><span>'+h[0]+'</span>'+h[1]+'</button>').join("")
+ +'</div></div>'}
+window.fbSetTab=function(t){fbTab=t;renderProfile()};
+window.fbPersonTab=function(t){personTab=t;openPerson(encodeURIComponent(personCurrent))};
+window.fbNote=function(){if(!requirePaid("Sharing a note"))return;let n=prompt("Share a note…",S.note||"");if(n===null)return;S.note=n.slice(0,60);save();renderProfile();toast("Note shared (simulated beta) 💬")};
+window.fbStory=function(){if(!requirePaid("Adding to story"))return;toast("➕ Add to story is simulated in beta — Go Live from your profile 🔴")};
+window.fbAttach=function(input){let f=input.files&&input.files[0];input.value="";if(!f)return;let type=f.type.startsWith("video")?"video":f.type.startsWith("audio")?"song":"photo";
+ if(type==="photo"){let r=new FileReader();r.onload=()=>{attach={type:type,name:f.name,data:r.result};document.getElementById("fbAttachPreview").innerHTML='<img src="'+r.result+'" style="width:100%;border-radius:10px;margin-top:8px">'};r.readAsDataURL(f)}
+ else{attach={type:type,name:f.name,data:URL.createObjectURL(f)};document.getElementById("fbAttachPreview").innerHTML='<p class="muted" style="margin-top:8px">'+(type==="video"?"🎬":"🎵")+" "+esc(f.name)+" · preview on this phone (simulated upload)</p>"}};
+window.fbPublishProfile=function(){if(!requirePaid("Posting"))return;
+ let text=document.getElementById("fbComposerText").value.trim();if(!text&&!attach){toast("Write something or attach a song/video/photo first ✍️");return}
+ if(attach&&!document.getElementById("fbRights").checked){toast("Confirm you own 100% rights first.");return}
+ let title=text?text.split("\n")[0].slice(0,60):attach.name;
+ S.posts.unshift({id:"p"+Date.now(),artist:S.name,time:"Just now",kind:attach?attach.type:"song",title:title,text:text||title,icon:"🎤",grad:"linear-gradient(135deg,#7c3aed,#ec4899,#f97316)",likes:0,shares:0,gifts:0,comments:[],pending:true,mediaURL:attach?attach.data:""});
+ S.queue.unshift(title);attach=null;save();renderFeed();fbTab="all";renderProfile();toast("✅ Posted on your profile + feed · AI review queue (simulated)")};
+const origRenderProfile=renderProfile;
+renderProfile=function(){if(!S.paid){origRenderProfile();return}
+ const posts=allPosts().filter(p=>p.artist.toLowerCase()===(S.name||"").toLowerCase());const c=counts(S.name||"Artist",posts);
+ const view=document.getElementById("view-profile");
+ let cards=[...view.querySelectorAll(".card")];let uploadCard=cards.find(x=>x.textContent.includes("Upload song")),ownerCard=cards.find(x=>x.textContent.includes("Owner — Real Dream"));
+ let uploadHTML=uploadCard?uploadCard.outerHTML:"",ownerHTML=ownerCard?ownerCard.outerHTML:"";
+ view.innerHTML='<button class="btn2" onclick="show(\'home\')">← Back to feed</button><br><br>'
+ +'<div class="fb-profile">'
+ +'<div class="fb-cover" id="banner" onclick="pick(\'bannerFile\')" title="Tap to change cover photo" '+(S.banner?'style="background-image:url('+S.banner+')"':"")+'>'
+ +'<button class="fb-cam" aria-label="Change cover photo" onclick="event.stopPropagation();pick(\'bannerFile\')">📷</button></div>'
+ +'<div class="fb-avatarwrap"><button class="fb-note" onclick="fbNote()">'+esc(S.note||"Share a note...")+'</button>'
+ +'<button class="fb-avatar" id="pfp" onclick="pick(\'pfpFile\')" title="Tap to change profile picture" '+(S.pfp?'style="background-image:url('+S.pfp+')"':"")+'>'+(S.pfp?"":"🎤")+'</button>'
+ +'<button class="fb-cam" aria-label="Change profile picture" onclick="pick(\'pfpFile\')">📷</button></div>'
+ +'<input type="file" id="bannerFile" accept="image/*" class="hidden" onchange="setImg(event,\'banner\')">'
+ +'<input type="file" id="pfpFile" accept="image/*" class="hidden" onchange="setImg(event,\'pfp\')">'
+ +'<div class="fb-name" id="pname">'+esc(S.name||"Artist")+'</div>'
+ +'<div class="fb-counts"><b>'+c.followers.toLocaleString()+'</b> followers · <b>'+c.following.toLocaleString()+'</b> following · <b>'+c.posts+'</b> posts</div>'
+ +'<div class="fb-cat">🎬 Digital creator · '+esc(S.genre||"Artist")+'</div>'
+ +'<p class="fb-bio" id="pmeta">'+esc((S.genre||"")+" • "+(S.city||""))+'</p>'
+ +'<p><span class="tag">✅ Paid member (simulated)</span><span class="tag">₦1,000/mo</span><span class="tag" id="giftTag">🎁 Gifts received: '+(S.giftsReceived||0)+' (simulated)</span></p>'
+ +'<div class="fb-actions"><button class="fb-blue" onclick="rdGoDashboard()">📊 Dashboard</button><button class="fb-grey" onclick="fbStory()">⊕ Add to story</button></div>'
+ +'<div class="fb-actions" style="padding-top:4px"><button class="fb-grey" onclick="goLive()">🔴 Go Live</button><button class="fb-grey" onclick="pick(\'pfpFile\')">📷 Profile picture</button><button class="fb-grey" onclick="pick(\'bannerFile\')">🖼️ Cover</button></div>'
+ +'<div class="fb-tabs">'+tabBtns(fbTab,"fbSetTab")+'</div>'
+ +sectionsHTML((S.genre||"Artist")+" • "+(S.city||"Nigeria"),true)
+ +'<div class="fb-composer"><h3 style="font-size:20px;margin-bottom:10px">Create post</h3>'
+ +'<textarea id="fbComposerText" rows="3" placeholder="What\'s on your mind, '+esc((S.name||"Artist").split(" ")[0])+'? Post text, song or video…"></textarea><div id="fbAttachPreview"></div>'
+ +'<input type="file" id="fbProfileFile" accept="audio/*,video/*,image/*" class="hidden" onchange="fbAttach(this)">'
+ +'<label><input type="checkbox" id="fbRights" style="width:auto"> I own 100% rights to attached work</label>'
+ +'<div class="fb-comp-actions"><button onclick="document.getElementById(\'fbProfileFile\').click()">🎵 Song / 🎬 Video / 🖼️ Photo</button><button onclick="goLive()">🔴 Live video</button><button class="fb-post" onclick="fbPublishProfile()">Post</button></div></div>'
+ +'<div class="fb-posts">'+(filterPosts(posts,fbTab).length?filterPosts(posts,fbTab).map(postHTML).join(""):'<p class="fb-empty">No '+(fbTab==="all"?"posts":fbTab)+" yet. Make your first post above.</p>")+'</div>'
+ +'</div>'+uploadHTML+ownerHTML;
+ document.getElementById("queue").innerHTML=S.queue.length?S.queue.map(q=>'<div class="tier"><span>🎵 '+esc(q)+'</span><span class="tag">🤖 AI quality + copyright review… (simulated)</span></div>').join(""):'<p class="muted">Nothing in review yet.</p>';
+};
+const origOpenPerson=openPerson;
+openPerson=function(enc){let name=decodeURIComponent(enc);if(S.paid&&S.name&&name.toLowerCase()===S.name.toLowerCase()){goProfile();return}
+ personCurrent=name;let a=artistOf(name);const posts=allPosts().filter(p=>p.artist.toLowerCase()===name.toLowerCase());const c=counts(name,posts);
+ document.getElementById("view-person").innerHTML='<button class="btn2" onclick="show(\'home\')">← Back to feed</button><br><br>'
+ +'<div class="fb-profile">'
+ +'<div class="fb-cover" id="personBanner" style="background:'+a.grad+'"></div>'
+ +'<div class="fb-avatarwrap"><button class="fb-note" onclick="toast(\'💬 Notes are simulated in beta\')">Share a note...</button>'
+ +'<div class="fb-avatar" id="personAva" style="background:'+a.grad+'">'+a.icon+'</div></div>'
+ +'<div class="fb-name" id="personName">'+esc(a.name)+'</div>'
+ +'<div class="fb-counts"><b>'+c.followers.toLocaleString()+'</b> followers · <b>'+c.following.toLocaleString()+'</b> following · <b>'+c.posts+'</b> posts</div>'
+ +'<div class="fb-cat">🎬 Digital creator</div><p class="fb-bio" id="personMeta">'+esc(a.meta)+' · Beta profile (simulated)</p>'
+ +'<div class="fb-actions"><button class="fb-blue" onclick="rdAddFriend(\''+encodeURIComponent(name)+'\')">➕ Add Friend</button><button class="fb-grey" onclick="openGifts(personCurrent)">🎁 Send gift</button><button class="fb-grey" onclick="toast(\'💬 Messages are simulated in beta.\')">💬 Message</button></div>'
+ +'<div class="fb-tabs">'+tabBtns(personTab,"fbPersonTab")+'</div>'
+ +sectionsHTML(a.meta,false)
+ +'<div class="fb-posts" id="personPosts">'+(filterPosts(posts,personTab).length?filterPosts(posts,personTab).map(postHTML).join(""):'<p class="fb-empty">No posts yet.</p>')+'</div>'
+ +'</div>';
+ lastPerson=name;show("person")};
+if(S.paid)renderProfile();
 })();
 </script>
 </body></html>
