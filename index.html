@@ -27,7 +27,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
 .ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;flex:none;overflow:hidden;background-size:cover;background-position:center;border:0;padding:0}
 .post-head{display:flex;gap:10px;align-items:center;padding:12px 16px 8px}.post-head .nm{font-weight:700;text-align:left}.post-head .nm:hover{text-decoration:underline}.post-text{padding:0 16px 12px;line-height:1.45;white-space:pre-wrap}
 .post-media{min-height:320px;display:grid;place-items:center;color:#fff;text-align:center;padding:28px;position:relative}.post-media .big{font-size:76px}.post-media h3{font-size:28px;margin:8px 0}.post-media audio,.post-media video{width:100%;max-height:420px;margin-top:14px;border-radius:8px;background:#000}
-.post-stats{display:flex;justify-content:space-between;padding:10px 16px;color:#65676b;font-size:14px}.post-actions{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e4e6eb;margin:0 12px;padding:4px 0}.post-actions button{padding:9px 4px;border-radius:6px;font-weight:700;color:#65676b;font-size:14px}.post-actions button:hover{background:#f0f2f5}.post-actions button.liked{color:#f97316}
+.post-stats{display:flex;justify-content:space-between;padding:10px 16px;color:#65676b;font-size:14px}.post-actions{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e4e6eb;margin:0 12px;padding:4px 0}.post-actions button{padding:9px 4px;border-radius:6px;font-weight:700;color:#65676b;font-size:14px}.post-actions button:hover{background:#f0f2f5}.post-actions button.liked{color:#f97316}.post-actions button.boost-btn{color:#fff;background:linear-gradient(135deg,#7c3aed,#f97316);font-weight:800}.post-actions button.boost-btn:hover{filter:brightness(1.08)}
 .comments{padding:4px 16px 12px}.comment{display:flex;gap:8px;margin-top:8px;align-items:flex-start}.comment .bubble{background:#f0f2f5;border-radius:16px;padding:8px 12px;font-size:14px}.comment .bubble b{cursor:pointer}.comment .bubble b:hover{text-decoration:underline}.comment .ava{width:32px;height:32px;font-size:16px}
 .comment-box{display:flex;gap:8px;margin-top:10px}.comment-box input{border:0;background:#f0f2f5;border-radius:999px}
 .right h4{color:#65676b;font-size:16px;padding:4px 8px 8px}.sponsored{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:8px}.sponsored:hover{background:#e4e6eb}.sponsored .thumb{width:110px;height:74px;border-radius:8px;display:grid;place-items:center;font-size:34px;color:#fff;flex:none}
@@ -39,11 +39,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
 .profile-pad{padding:0 24px 20px}.tier{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e4e6eb;padding:12px 0}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:#fff;box-shadow:0 -1px 4px rgba(0,0,0,.14);display:none;z-index:60}.bottom-nav button{flex:1;font-size:22px;color:#65676b}.bottom-nav button.active{color:#f97316;border-top:3px solid #f97316}
 .modal{position:fixed;inset:0;background:rgba(244,244,244,.75);z-index:120;display:grid;place-items:center;padding:16px}.modal-box{background:#fff;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.25);max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px}
-.gift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.gift{border:1px solid #e4e6eb;border-radius:10px;padding:14px 6px;text-align:center}.gift:hover{background:#fff7ed}.gift .gi{font-size:34px}.gift b{display:block;font-size:13px;margin-top:4px}
+.gift-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}.gift{border:1px solid #e4e6eb;border-radius:10px;padding:14px 6px;text-align:center}.gift:hover{background:#fff7ed}.gift .gi{font-size:34px}.gift b{display:block;font-size:13px;margin-top:4px}
 .live-room{position:fixed;inset:0;background:#000;z-index:90;color:#fff;display:flex;flex-direction:column}.live-room video{flex:1;width:100%;object-fit:cover;background:#111;min-height:0}.live-top{position:absolute;top:0;left:0;right:0;padding:16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(rgba(0,0,0,.55),transparent)}.live-bottom{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.65))}.live-comments{max-height:180px;overflow:hidden;margin-bottom:10px;font-size:14px}.live-comments div{margin:4px 0;text-shadow:0 1px 2px #000}
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#242526;color:#fff;padding:12px 18px;border-radius:8px;z-index:100;box-shadow:0 4px 16px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 @media(max-width:1100px){.layout{grid-template-columns:280px minmax(0,680px)}.right{display:none}.top-center button{width:72px}}
-@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:10px 0;gap:0}.left{display:none}.search{display:none}.top-center{display:none}.bottom-nav{display:flex}.stories{grid-template-columns:repeat(4,1fr);padding:0 8px}.story{height:170px}.story:nth-child(5){display:none}.card{border-radius:0}.logo span{display:none}.join-pill{padding:8px 10px;font-size:13px}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:10px 0;gap:0}.left{display:none}.search{display:none}.top-center{display:none}.bottom-nav{display:flex}.stories{grid-template-columns:repeat(5,1fr);padding:0 8px}.story{height:170px}.story:nth-child(5){display:none}.card{border-radius:0}.logo span{display:none}.join-pill{padding:8px 10px;font-size:13px}}
 
 /* Dashboard + Friends (Facebook-style) */
 .rd-card{background:#fff;color:#111827;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:18px;margin-top:14px;text-align:left}
@@ -268,7 +268,8 @@ function postHTML(p){let a=artistOf(p.artist);let liked=S.liked[p.id];let commen
   <button class="${liked?'liked':''}" onclick="likePost('${p.id}')">${liked?'❤️':'🤍'} Like</button>
   <button onclick="document.getElementById('ci-${p.id}').focus()">💬 Comment</button>
   <button onclick="sharePost('${p.id}')">↗️ Share</button>
-  <button onclick="openGifts('${encodeURIComponent(p.artist)}','${p.id}')">🎁 Gift</button></div>
+  <button onclick="openGifts('${encodeURIComponent(p.artist)}','${p.id}')">🎁 Gift</button>
+  <button class="boost-btn" onclick="openBoost('${p.id}')">🚀 Boost</button></div>
  <div class="comments">${comments.map(c=>`<div class="comment">${avaHTML(c[0],32)}<div class="bubble"><b onclick="openPerson('${encodeURIComponent(c[0])}')">${esc(c[0])}</b><br>${esc(c[1])}</div></div>`).join('')}
   <div class="comment-box">${avaHTML(S.paid?S.name:'Guest',32)}<input id="ci-${p.id}" placeholder="Write a comment…" onkeydown="if(event.key==='Enter')addComment('${p.id}')"></div></div></article>`}
 function renderFeed(){let posts=allPosts().filter(p=>(!feedFilter||p.kind===feedFilter)&&(!feedSearch||(p.artist+' '+p.title+' '+p.text).toLowerCase().includes(feedSearch)));
@@ -354,6 +355,8 @@ function liveLike(){liveLikes++;document.getElementById('liveViewers').textConte
 function endLive(){clearInterval(liveTimer);if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null}document.getElementById('liveVideo').srcObject=null;document.getElementById('liveRoom').classList.add('hidden');toast('Live ended. Viewers/comments/gifts were simulated in beta.')}
 const tiers=[[500,'1 day'],[1000,'3 days'],[2500,'7 days'],[5000,'14 days'],[10000,'30 days']];
 document.getElementById('boost').innerHTML=tiers.map(t=>`<div class="tier"><span>🚀 Boost ${t[1]}</span><b>₦${t[0].toLocaleString()}</b><button class="btn2" onclick="boost(${t[0]})">Boost</button></div>`).join('');
+let boostPostId='';
+function openBoost(postId){if(!requirePaid('Boosting'))return;boostPostId=postId||'';show('boost');let p=allPosts().find(x=>x.id===boostPostId);toast(p?'🚀 Boosting: '+p.title+' — choose a tier below (simulated).':'🚀 Choose a Boost tier below (simulated).')}
 function boost(amount){if(!requirePaid('Boosting'))return;toast('🚀 Boost ₦'+amount.toLocaleString()+' simulated in beta — real payment via Paystack coming.')}
 renderChrome();renderFeed();if(S.paid)renderProfile();
 </script>
@@ -464,7 +467,7 @@ function rdDashboardHTML(){
   const st=rdStats();
   return '<div class="rd-card"><h3>📊 '+(CFG.site==="everything"?"User":"Artist")+' Dashboard</h3><p class="rd-muted">Welcome, <b>'+rdEsc(rdOwn())+'</b> · '+CFG.label+' · Beta figures saved in this browser.</p>'
    +'<div class="rd-wallet"><span class="rd-tag">👛 WALLET · SIMULATED</span><div class="bal">'+rdMoney(st.wallet,st.cur)+'</div><div>Available balance (simulated until Paystack)</div>'
-   +'<div class="rd-actions"><button class="rd-btn green" onclick="rdWithdraw()">🏦 Withdraw (simulated)</button><button class="rd-btn grey" onclick="rdOpenOwn()">👤 My Profile &amp; Friends</button></div></div>'
+   +'<div class="rd-actions"><button class="rd-btn" style="background:linear-gradient(135deg,#7c3aed,#f97316);color:#fff" onclick="openBoost()">🚀 Boost</button><button class="rd-btn green" onclick="rdWithdraw()">🏦 Withdraw (simulated)</button><button class="rd-btn grey" onclick="rdOpenOwn()">👤 My Profile &amp; Friends</button></div></div>'
    +'<div class="rd-stats">'
    +'<div class="rd-stat"><b>'+rdMoney(st.earnings,st.cur)+'</b><span>💰 Earnings'+(CFG.site==="everything"?" (tasks/sales)":" from gifts (85%)")+'</span></div>'
    +'<div class="rd-stat"><b>'+Number(st.gifts).toLocaleString()+'</b><span>🎁 Gifts received</span></div>'
@@ -569,7 +572,7 @@ renderProfile=function(){if(!S.paid){origRenderProfile();return}
  +'<p class="fb-bio" id="pmeta">'+esc((S.genre||"")+" • "+(S.city||""))+'</p>'
  +'<p><span class="tag">✅ Paid member (simulated)</span><span class="tag">₦1,000/mo</span><span class="tag" id="giftTag">🎁 Gifts received: '+(S.giftsReceived||0)+' (simulated)</span></p>'
  +'<div class="fb-actions"><button class="fb-blue" onclick="rdGoDashboard()">📊 Dashboard</button><button class="fb-grey" onclick="fbStory()">⊕ Add to story</button></div>'
- +'<div class="fb-actions" style="padding-top:4px"><button class="fb-grey" onclick="goLive()">🔴 Go Live</button><button class="fb-grey" onclick="pick(\'pfpFile\')">📷 Profile picture</button><button class="fb-grey" onclick="pick(\'bannerFile\')">🖼️ Cover</button></div>'
+ +'<div class="fb-actions" style="padding-top:4px"><button class="fb-blue" onclick="openBoost()">🚀 Boost</button><button class="fb-grey" onclick="goLive()">🔴 Go Live</button><button class="fb-grey" onclick="pick(\'pfpFile\')">📷 Profile picture</button><button class="fb-grey" onclick="pick(\'bannerFile\')">🖼️ Cover</button></div>'
  +'<div class="fb-tabs">'+tabBtns(fbTab,"fbSetTab")+'</div>'
  +sectionsHTML((S.genre||"Artist")+" • "+(S.city||"Nigeria"),true)
  +'<div class="fb-composer"><h3 style="font-size:20px;margin-bottom:10px">Create post</h3>'
