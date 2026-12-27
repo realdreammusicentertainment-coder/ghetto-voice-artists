@@ -109,7 +109,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
   </nav>
   <div class="top-right">
     <button class="join-pill" id="joinPill" onclick="show('join')">Join ₦1,000/mo</button>
-    <button class="icon-btn" title="Messages (simulated)" onclick="toast('💬 Messages are simulated in beta.')">💬<span class="badge">3</span></button>
+    <button class="icon-btn" title="Messages (simulated)" onclick="show('chat')">💬<span class="badge">3</span></button>
     <button class="icon-btn" title="Notifications (simulated)" onclick="toast('🔔 Notifications are simulated in beta.')">🔔<span class="badge">5</span></button>
     <button class="ava" id="topAva" title="My profile" onclick="goProfile()" style="background:linear-gradient(135deg,#7c3aed,#f97316)">🎤</button>
   </div>
@@ -128,7 +128,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
       <hr>
       <div class="composer-actions">
         <button onclick="goLive()">🔴 Live video</button>
-        <button onclick="attachMedia()">🖼️ Song / video</button>
+        <span><button onclick="pickUpload('audio/*')">🎵 Audio</button><button onclick="pickUpload('video/*')">🎬 Video</button><button onclick="pickUpload('image/*')">🖼️ Photo</button></span>
         <button onclick="postFromComposer()">🎤 Post song</button>
       </div>
       <p class="muted small" id="composerLock" style="padding:6px 4px 2px"></p>
@@ -166,7 +166,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
   <p><span class="tag">Ghetto Voice Artists</span><span class="tag">Beta profile (simulated)</span></p><br>
   <button class="btn" onclick="openGifts(personCurrent)">🎁 Send gift</button>
   <button class="btn2" onclick="toast('👥 Following is simulated in beta.')">➕ Follow</button>
-  <button class="btn2" onclick="toast('💬 Messages are simulated in beta.')">💬 Message</button>
+  <button class="btn2" onclick="show('chat')">💬 Message</button>
   <div id="rdFriendsPerson"></div><div id="personPosts" style="margin-top:18px"></div></div></div>
 </main>
 
@@ -218,7 +218,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}input,
   </div>
 </div>
 
-<input type="file" id="composerFile" accept="audio/*,video/*" class="hidden" onchange="composerAttach(this)">
+<input type="file" id="composerFile" accept="audio/*,video/*,image/*" class="hidden" onchange="composerAttach(this)">
+<main id="view-chat" class="wrap hidden"><button class="btn2" onclick="show('home')">← Back to feed</button><div class="card" style="padding:16px;margin-top:12px"><h2>💬 Chat Room</h2><div id="chatMessages" style="min-height:200px"></div><div style="display:flex;gap:8px;align-items:center"><span style="position:relative"><button class="btn2" type="button" onclick="chatPlus()">➕</button><span id="chatPlusMenu" style="display:none;position:absolute;bottom:44px;left:0;background:#fff;border:1px solid #ccc;border-radius:12px;padding:8px;z-index:99;min-width:170px"><button style="display:block;width:100%;text-align:left;padding:8px" onclick="chatPick('audio/*')">🎵 Audio</button><button style="display:block;width:100%;text-align:left;padding:8px" onclick="chatPick('video/*')">🎬 Video</button><button style="display:block;width:100%;text-align:left;padding:8px" onclick="chatPick('image/*')">🖼️ Photo</button><button style="display:block;width:100%;text-align:left;padding:8px" onclick="chatPick('*/*')">📎 Any file</button></span></span><input type="file" id="chatFile" style="display:none" onchange="chatSendFile(this)"><input id="chatInput" placeholder="Type a message…" style="flex:1" onkeydown="if(event.key==='Enter')sendGhettoChat()"><button class="btn" onclick="sendGhettoChat()">Send</button></div></div></main>
 <nav class="bottom-nav">
   <button class="active" onclick="show('home')">🏠</button><button onclick="goLive()">📺</button>
   <button onclick="show('artists')">👥</button><button onclick="rdGoDashboard()">📊</button><button onclick="goProfile()">👤</button>
@@ -248,7 +249,7 @@ function toast(m){let t=document.getElementById('toast');t.textContent=m;t.class
 function artistOf(name){return artists.find(a=>a.name.toLowerCase()===String(name).toLowerCase())||{name:name,meta:(S.genre||'Artist')+' • '+(S.city||'Nigeria'),icon:'🎤',grad:'linear-gradient(135deg,#7c3aed,#f97316)',online:true}}
 function avaHTML(name,size){let a=artistOf(name);let own=S.paid&&S.name&&name.toLowerCase()===S.name.toLowerCase();let style=own&&S.pfp?`background-image:url(${S.pfp})`:`background:${a.grad}`;return `<button class="ava" style="${style};${size?`width:${size}px;height:${size}px`:''}" title="Open ${esc(name)} profile" onclick="openPerson('${encodeURIComponent(name)}')">${own&&S.pfp?'':a.icon}</button>`}
 function requirePaid(action){if(S.paid)return true;toast('🔒 '+action+' is locked. Pay ₦1,000/month to join — no free join.');show('join');return false}
-function show(id){['home','join','artists','boost','person','profile','dashboard'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==id));document.getElementById('tab-home').classList.toggle('active',id==='home');window.scrollTo(0,0);renderChrome()}
+function show(id){['home','join','artists','boost','person','profile','dashboard','chat'].forEach(x=>document.getElementById('view-'+x).classList.toggle('hidden',x!==id));document.getElementById('tab-home').classList.toggle('active',id==='home');window.scrollTo(0,0);renderChrome()}
 function goProfile(){if(!requirePaid('Your artist profile'))return;renderProfile();show('profile')}
 function openPerson(enc){let name=decodeURIComponent(enc);if(S.paid&&S.name&&name.toLowerCase()===S.name.toLowerCase()){goProfile();return}
  personCurrent=name;let a=artistOf(name);document.getElementById('personAva').textContent=a.icon;document.getElementById('personAva').style.background=a.grad;
@@ -302,8 +303,8 @@ function renderChrome(){
  document.getElementById('artistList').innerHTML=artists.map(a=>`<button class="contact" style="padding:12px 8px" onclick="openPerson('${encodeURIComponent(a.name)}')">${avaHTML(a.name,48)}<span><b>${esc(a.name)}</b><br><span class="muted">${esc(a.meta)} ${a.online?'• 🟢 online':''}</span></span></button>`).join('');
 }
 function attachMedia(){if(!requirePaid('Uploading songs/videos'))return;document.getElementById('composerFile').click()}
-function composerAttach(input){let f=input.files[0];if(!f)return;attachKind=f.type.startsWith('video')?'video':'song';attachURL=URL.createObjectURL(f);
- document.getElementById('attachPreview').innerHTML=`<div style="margin-top:12px"><b>${attachKind==='video'?'🎬':'🎵'} ${esc(f.name)}</b> <span class="tag">Preview on this phone (simulated upload)</span>${attachKind==='video'?`<video controls src="${attachURL}" style="width:100%;border-radius:8px;margin-top:8px"></video>`:`<audio controls src="${attachURL}" style="width:100%;margin-top:8px"></audio>`}
+function composerAttach(input){let f=input.files[0];if(!f)return;attachKind=f.type.startsWith('video')?'video':f.type.startsWith('image')?'photo':'song';attachURL=URL.createObjectURL(f);
+ document.getElementById('attachPreview').innerHTML=`<div style="margin-top:12px"><b>${attachKind==='video'?'🎬':'🎵'} ${esc(f.name)}</b> <span class="tag">Preview on this phone (simulated upload)</span>${attachKind==='video'?`<video controls src="${attachURL}" style="width:100%;border-radius:8px;margin-top:8px"></video>`:attachKind==='photo'?`<img src="${attachURL}" style="width:100%;border-radius:8px;margin-top:8px">`:`<audio controls src="${attachURL}" style="width:100%;margin-top:8px"></audio>`}
  <label><input type="checkbox" id="composerRights" style="width:auto"> I own 100% rights to this work</label></div>`}
 function postFromComposer(){if(!requirePaid('Posting'))return;let text=document.getElementById('composerText').value.trim();
  if(!text&&!attachURL){toast('Write something or attach a song/video first.');return}
@@ -567,7 +568,7 @@ renderProfile=function(){if(!S.paid){origRenderProfile();return}
  +'<input type="file" id="bannerFile" accept="image/*" class="hidden" onchange="setImg(event,\'banner\')">'
  +'<input type="file" id="pfpFile" accept="image/*" class="hidden" onchange="setImg(event,\'pfp\')">'
  +'<div class="fb-name" id="pname">'+esc(S.name||"Artist")+'</div>'
- +'<div class="fb-counts"><b>'+c.followers.toLocaleString()+'</b> followers · <b>'+c.following.toLocaleString()+'</b> following · <b>'+c.posts+'</b> posts</div>'
+ +'<div class="fb-counts"><button style="background:none;border:0;font:inherit;cursor:pointer" onclick="showFollowList(this.closest(\'.fb-profile\').querySelector(\'.fb-name\').textContent,\'followers\')"><b>'+c.followers.toLocaleString()+'</b> followers</button> · <button style="background:none;border:0;font:inherit;cursor:pointer" onclick="showFollowList(this.closest(\'.fb-profile\').querySelector(\'.fb-name\').textContent,\'following\')"><b>'+c.following.toLocaleString()+'</b> following</button> · <b>'+c.posts+'</b> posts</div>'
  +'<div class="fb-cat">🎬 Digital creator · '+esc(S.genre||"Artist")+'</div>'
  +'<p class="fb-bio" id="pmeta">'+esc((S.genre||"")+" • "+(S.city||""))+'</p>'
  +'<p><span class="tag">✅ Paid member (simulated)</span><span class="tag">₦1,000/mo</span><span class="tag" id="giftTag">🎁 Gifts received: '+(S.giftsReceived||0)+' (simulated)</span></p>'
@@ -593,7 +594,7 @@ openPerson=function(enc){let name=decodeURIComponent(enc);if(S.paid&&S.name&&nam
  +'<div class="fb-avatarwrap"><button class="fb-note" onclick="toast(\'💬 Notes are simulated in beta\')">Share a note...</button>'
  +'<div class="fb-avatar" id="personAva" style="background:'+a.grad+'">'+a.icon+'</div></div>'
  +'<div class="fb-name" id="personName">'+esc(a.name)+'</div>'
- +'<div class="fb-counts"><b>'+c.followers.toLocaleString()+'</b> followers · <b>'+c.following.toLocaleString()+'</b> following · <b>'+c.posts+'</b> posts</div>'
+ +'<div class="fb-counts"><button style="background:none;border:0;font:inherit;cursor:pointer" onclick="showFollowList(this.closest(\'.fb-profile\').querySelector(\'.fb-name\').textContent,\'followers\')"><b>'+c.followers.toLocaleString()+'</b> followers</button> · <button style="background:none;border:0;font:inherit;cursor:pointer" onclick="showFollowList(this.closest(\'.fb-profile\').querySelector(\'.fb-name\').textContent,\'following\')"><b>'+c.following.toLocaleString()+'</b> following</button> · <b>'+c.posts+'</b> posts</div>'
  +'<div class="fb-cat">🎬 Digital creator</div><p class="fb-bio" id="personMeta">'+esc(a.meta)+' · Beta profile (simulated)</p>'
  +'<div class="fb-actions"><button class="fb-blue" onclick="rdAddFriend(\''+encodeURIComponent(name)+'\')">➕ Add Friend</button><button class="fb-grey" onclick="openGifts(personCurrent)">🎁 Send gift</button><button class="fb-grey" onclick="toast(\'💬 Messages are simulated in beta.\')">💬 Message</button></div>'
  +'<div class="fb-tabs">'+tabBtns(personTab,"fbPersonTab")+'</div>'
@@ -604,4 +605,13 @@ openPerson=function(enc){let name=decodeURIComponent(enc);if(S.paid&&S.name&&nam
 if(S.paid)renderProfile();
 })();
 </script>
-</body></html>
+<script>function pickUpload(a){if(!requirePaid('Uploading'))return;const i=document.getElementById('composerFile');i.accept=a;i.click()}
+function chatPlus(){const m=document.getElementById('chatPlusMenu');m.style.display=m.style.display==='block'?'none':'block'}
+function chatPick(a){const i=document.getElementById('chatFile');i.accept=a;document.getElementById('chatPlusMenu').style.display='none';i.click()}
+function sendGhettoChat(){const i=document.getElementById('chatInput');if(!i.value.trim())return;document.getElementById('chatMessages').innerHTML+='<div style="margin:8px;padding:10px;background:#e7f3ff;border-radius:14px">'+i.value+'</div>';i.value=''}
+function chatSendFile(input){const f=input.files[0];if(!f)return;if(f.size>8*1024*1024){alert('File too big for beta (max 8MB)');return}const r=new FileReader();r.onload=()=>{const box=document.getElementById('chatMessages');const t=f.type.split('/')[0];box.innerHTML+='<div style="margin:8px;padding:10px;background:#e7f3ff;border-radius:14px">📎 <b>'+f.name+'</b><br>'+(t==='image'?'<img src="'+r.result+'" style="max-width:100%">':t==='video'?'<video controls src="'+r.result+'" style="max-width:100%"></video>':t==='audio'?'<audio controls src="'+r.result+'" style="width:100%"></audio>':'<a href="'+r.result+'" download="'+f.name+'">Download file</a>')+'</div>'};r.readAsDataURL(f)}</script><div id="followModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center"><div style="background:#fff;color:#111;width:min(440px,92vw);max-height:85vh;overflow:auto;border-radius:18px;padding:18px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 id="followTitle" style="margin:0"></h3><button onclick="document.getElementById('followModal').style.display='none'" style="font-size:20px">✕</button></div><div id="followList"></div></div></div>
+<script>
+const FOLLOW_PEOPLE=["Liliking247","Adaeze Vibes","DJ Flex Naija","Real Dream Music","Promoter Tunde","Chiamaka Sings","Young Kosi","Producer Emeka","Fan Since Day1","Mama Nkechi","Adaeze N.","Tunde B.","Blessing A.","Fatima L."];
+function showFollowList(owner,type){const m=document.getElementById('followModal');m.style.display='flex';document.getElementById('followTitle').textContent=owner+' — '+type;let followed=JSON.parse(localStorage.getItem('rdFollowed')||'{}');let people=FOLLOW_PEOPLE.filter(n=>n!==owner);if(type==='following')people=people.slice().reverse();document.getElementById('followList').innerHTML=people.map(n=>'<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee"><span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#f97316);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">'+n[0]+'</span><b style="flex:1">'+n+'</b><button data-follow="'+n+'" onclick="toggleFollowPerson(this)" style="background:'+(followed[n]?'#e4e6eb':'#1877f2')+';color:'+(followed[n]?'#111':'#fff')+';border:0;border-radius:8px;padding:8px 14px;font-weight:700">'+(followed[n]?'Following':'Follow')+'</button></div>').join('')}
+function toggleFollowPerson(btn){let n=btn.dataset.follow;let f=JSON.parse(localStorage.getItem('rdFollowed')||'{}');if(f[n])delete f[n];else f[n]=1;localStorage.setItem('rdFollowed',JSON.stringify(f));btn.textContent=f[n]?'Following':'Follow';btn.style.background=f[n]?'#e4e6eb':'#1877f2';btn.style.color=f[n]?'#111':'#fff'}
+</script></body></html>
